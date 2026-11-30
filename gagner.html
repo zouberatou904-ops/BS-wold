@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BS WOLD — Moyens de gagner</title>
+<meta name="theme-color" content="#123330">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fond:#0a1110;--carte:#111b1a;--carte2:#162423;--bord:#1f2e2c;
+    --texte:#eef3f2;--gris:#8fa09d;--teal:#1FB6A8;--or:#E8B95C;--violet:#8b5cf6;
+    --degrade:linear-gradient(135deg,#1FB6A8 0%,#E8B95C 100%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Poppins',sans-serif;background:var(--fond);color:var(--texte);min-height:100vh;overflow-x:hidden}
+  .halo{position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(90px);opacity:.18;z-index:0;pointer-events:none}
+  .halo.h1{background:var(--teal);top:-120px;left:-100px}
+  .halo.h2{background:var(--or);bottom:-140px;right:-120px}
+  .page{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:22px 18px 110px}
+
+  .haut{display:flex;align-items:center;gap:12px}
+  .retour{width:42px;height:42px;border-radius:14px;background:var(--carte);border:1px solid var(--bord);color:var(--texte);font-size:20px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .haut h1{font-size:21px;font-weight:700}
+
+  .banniere{margin-top:18px;border-radius:24px;padding:20px;background:linear-gradient(135deg,rgba(31,182,168,.22),rgba(232,185,92,.14));border:1px solid var(--bord)}
+  .banniere b{font-size:19px;font-weight:700;display:block;line-height:1.35}
+  .banniere b span{color:var(--or)}
+  .banniere p{font-size:13px;color:var(--gris);margin-top:6px;line-height:1.55}
+
+  .recherche{margin-top:16px;width:100%;background:var(--carte);border:1px solid var(--bord);color:var(--texte);font-family:inherit;font-size:14px;padding:14px 16px;border-radius:16px;outline:none}
+  .recherche:focus{border-color:var(--teal)}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;margin:14px -18px 0;padding:0 18px 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex-shrink:0;font-family:inherit;font-size:12.5px;padding:8px 14px;border-radius:30px;border:1px solid var(--bord);background:var(--carte);color:var(--gris);cursor:pointer}
+  .chip.actif{background:rgba(31,182,168,.15);border-color:var(--teal);color:var(--teal)}
+
+  .titre-section{font-size:15px;font-weight:600;margin:22px 0 10px;color:var(--gris)}
+  .liste{display:grid;gap:12px}
+
+  .moyen{display:flex;gap:14px;align-items:center;background:var(--carte);border:1px solid var(--bord);border-radius:20px;padding:14px;cursor:pointer;position:relative;transition:transform .15s}
+  .moyen:active{transform:scale(.98)}
+  .moyen.sponso{border-color:rgba(232,185,92,.55);background:linear-gradient(135deg,rgba(232,185,92,.10),var(--carte) 60%)}
+  .logo{width:56px;height:56px;border-radius:16px;background:var(--carte2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}
+  .logo img{width:100%;height:100%;object-fit:cover}
+  .corps{flex:1;min-width:0}
+  .corps b{font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .gain{font-size:13.5px;font-weight:700;color:var(--or);margin-top:2px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .tag{font-size:10.5px;padding:3px 8px;border-radius:20px;background:var(--carte2);color:var(--gris)}
+  .tag.ok{background:rgba(31,182,168,.15);color:var(--teal)}
+  .badge-sponso{position:absolute;top:-9px;right:14px;font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--or);color:#1a1205}
+  .fleche{color:var(--gris);font-size:20px}
+  .vide{text-align:center;color:var(--gris);font-size:14px;padding:40px 10px}
+
+  .pub-bloc{margin:18px 0 4px;min-height:60px}
+  .pub-label{font-size:10.5px;color:var(--gris);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+
+  /* Fiche détaillée */
+  .fond-fiche{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:30;display:none;align-items:flex-end;justify-content:center}
+  .fond-fiche.ouvert{display:flex}
+  .fiche{background:var(--fond);border:1px solid var(--bord);border-radius:26px 26px 0 0;width:100%;max-width:480px;padding:22px 20px 28px;max-height:92vh;overflow-y:auto}
+  .poignee{width:42px;height:5px;border-radius:5px;background:var(--bord);margin:0 auto 16px}
+  .fiche-haut{display:flex;gap:14px;align-items:center}
+  .fiche-haut .logo{width:64px;height:64px}
+  .fiche h2{font-size:19px;font-weight:700}
+  .fiche .desc{font-size:13.5px;color:var(--gris);margin-top:14px;line-height:1.6}
+  .infos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+  .info{background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:10px;text-align:center}
+  .info small{font-size:10.5px;color:var(--gris);display:block}
+  .info b{font-size:12.5px;font-weight:600}
+  .etapes{margin-top:18px;display:grid;gap:10px}
+  .etape{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.5}
+  .num{width:26px;height:26px;border-radius:50%;background:var(--degrade);color:#0a1110;font-weight:700;font-size:12.5px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .code-box{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--carte);border:1px dashed var(--teal);border-radius:16px;padding:12px 14px}
+  .code-box small{font-size:11px;color:var(--gris);display:block}
+  .code-box b{font-size:17px;letter-spacing:1px;color:var(--teal)}
+  .btn{display:block;width:100%;text-align:center;font-family:inherit;font-weight:700;font-size:16px;padding:16px;border-radius:18px;border:none;cursor:pointer;margin-top:16px;text-decoration:none}
+  .btn-plein{background:var(--degrade);color:#0a1110;box-shadow:0 8px 25px rgba(31,182,168,.25)}
+  .btn-contour{background:transparent;color:var(--texte);border:1px solid var(--bord)}
+  .btn-petit{font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:12px;border:1px solid var(--bord);background:var(--carte2);color:var(--texte);cursor:pointer}
+  .note{font-size:11.5px;color:var(--gris);margin-top:12px;text-align:center;line-height:1.5}
+
+  .bottom-nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:460px;background:rgba(17,27,26,.96);border:1px solid var(--bord);border-radius:22px;display:flex;justify-content:space-around;padding:10px 4px;z-index:20;backdrop-filter:blur(10px)}
+  .nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--gris);text-decoration:none}
+  .nav-item svg{width:22px;height:22px}
+  .nav-item.active{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="halo h1"></div><div class="halo h2"></div>
+
+<main class="page">
+  <div class="haut">
+    <a href="dashboard.html" class="retour">‹</a>
+    <h1>Moyens de gagner</h1>
+  </div>
+
+  <div class="banniere">
+    <b>Gagne de l'argent <span>sans te déplacer</span> 💸</b>
+    <p>Les bons plans qui paient vraiment, réunis au même endroit. Suis le guide, et l'argent arrive sur ton Mobile Money.</p>
+  </div>
+
+  <input class="recherche" id="recherche" placeholder="🔍  Chercher (MoMo, vidéos, parrainage…)">
+  <div class="chips" id="chips"></div>
+
+  <div id="zone"></div>
+
+  <div class="pub-bloc">
+    <div class="pub-label">Publicité</div>
+    <script async data-cfasync="false" src="https://bicea.org/21/73d99be6c16ab2d809b2a6501b73ec4f"></script>
+    <div id="container-73d99be6c16ab2d809b2a6501b73ec4f"></div>
+  </div>
+</main>
+
+<!-- Fiche détaillée -->
+<div class="fond-fiche" id="fond-fiche">
+  <div class="fiche">
+    <div class="poignee"></div>
+    <div class="fiche-haut">
+      <div class="logo" id="f-logo"></div>
+      <div>
+        <h2 id="f-titre"></h2>
+        <div class="gain" id="f-gain"></div>
+      </div>
+    </div>
+    <p class="desc" id="f-desc"></p>
+    <div class="infos">
+      <div class="info"><small>Difficulté</small><b id="f-diff"></b></div>
+      <div class="info"><small>Paiement</small><b id="f-paie"></b></div>
+      <div class="info"><small>Statut</small><b id="f-statut"></b></div>
+    </div>
+    <div class="etapes" id="f-etapes"></div>
+    <div class="code-box" id="f-code-box" style="display:none">
+      <div><small>Code de parrainage à utiliser</small><b id="f-code"></b></div>
+      <button class="btn-petit" id="f-copier">Copier</button>
+    </div>
+    <a class="btn btn-plein" id="f-commencer" target="_blank" rel="noopener">Commencer 🚀</a>
+    <button class="btn btn-contour" id="f-fermer">Fermer</button>
+    <p class="note">L'argent est versé directement par la plateforme sur ton compte. BS WOLD te guide vers les bons plans.</p>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <a href="dashboard.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Accueil
+  </a>
+  <a href="gagner.html" class="nav-item active">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>Gagner
+  </a>
+  <a href="parrainage.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17" cy="7" r="2.5"/><path d="M22 20c0-2.8-2-5-5-5.3"/></svg>Parrainage
+  </a>
+  <a href="profil.html" class="nav-item">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Profil
+  </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const CATEGORIES = ["Tous","Parrainages","Payé aux vues","Travail en ligne","BS WOLD & Corbeau","Autres"];
+const ICONES = {"Tous":"✨","Parrainages":"📱","Payé aux vues":"🎥","Travail en ligne":"💻","BS WOLD & Corbeau":"🛍️","Autres":"💡"};
+
+let moyens = [], filtre = "Tous", texte = "", moyenOuvert = null;
+const $ = id => document.getElementById(id);
+const esc = s => (s ?? "").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+async function demarrer(){
+  const { data:{ session } } = await supabaseClient.auth.getSession();
+  if(!session){ window.location.href = "login.html"; return; }
+  const { data, error } = await supabaseClient.from("moyens_gagner")
+    .select("*").eq("actif", true)
+    .order("sponsorise",{ascending:false}).order("ordre").order("cree_le",{ascending:false});
+  if(error){ $("zone").innerHTML = `<div class="vide">Erreur : ${esc(error.message)}</div>`; return; }
+  moyens = data || [];
+  dessinerChips(); dessiner();
+}
+
+function dessinerChips(){
+  $("chips").innerHTML = "";
+  CATEGORIES.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chip" + (c === filtre ? " actif" : "");
+    b.textContent = ICONES[c] + " " + c;
+    b.onclick = () => { filtre = c; dessinerChips(); dessiner(); };
+    $("chips").appendChild(b);
+  });
+}
+
+function logoHTML(m){
+  return m.logo_url ? `<img src="${esc(m.logo_url)}" alt="">` : esc(m.emoji || "💰");
+}
+
+function carteHTML(m){
+  return `<div class="moyen ${m.sponsorise ? "sponso" : ""}" data-id="${m.id}">
+    ${m.sponsorise ? '<span class="badge-sponso">⭐ Partenaire</span>' : ""}
+    <div class="logo">${logoHTML(m)}</div>
+    <div class="corps">
+      <b>${esc(m.titre)}</b>
+      ${m.gain ? `<div class="gain">${esc(m.gain)}</div>` : ""}
+      <div class="tags">
+        ${m.verifie ? '<span class="tag ok">✔ Vérifié</span>' : ""}
+        <span class="tag">${esc(m.difficulte)}</span>
+        ${m.paiement ? `<span class="tag">${esc(m.paiement)}</span>` : ""}
+      </div>
+    </div>
+    <div class="fleche">›</div>
+  </div>`;
+}
+
+function dessiner(){
+  const t = texte.toLowerCase();
+  const liste = moyens.filter(m =>
+    (filtre === "Tous" || m.categorie === filtre) &&
+    (!t || [m.titre, m.description, m.categorie, m.gain, m.paiement].join(" ").toLowerCase().includes(t))
+  );
+  if(!liste.length){
+    $("zone").innerHTML = `<div class="vide">Aucun bon plan ici pour le moment.<br>Reviens bientôt, on en ajoute souvent ! 🔥</div>`;
+  } else {
+    let html = `<div class="titre-section">${liste.length} bon${liste.length>1?"s":""} plan${liste.length>1?"s":""}</div><div class="liste">`;
+    liste.forEach(m => { html += carteHTML(m); });
+    html += `</div>`;
+    $("zone").innerHTML = html;
+  }
+  document.querySelectorAll(".moyen").forEach(el =>
+    el.onclick = () => ouvrir(moyens.find(m => m.id === el.dataset.id)));
+}
+
+function ouvrir(m){
+  moyenOuvert = m;
+  $("f-logo").innerHTML = logoHTML(m);
+  $("f-titre").textContent = m.titre;
+  $("f-gain").textContent = m.gain || "";
+  $("f-desc").textContent = m.description || "";
+  $("f-diff").textContent = m.difficulte;
+  $("f-paie").textContent = m.paiement || "—";
+  $("f-statut").textContent = m.verifie ? "✔ Vérifié" : "À tester";
+  const etapes = (m.etapes || "").split("\n").map(e => e.trim()).filter(Boolean);
+  $("f-etapes").innerHTML = etapes.map((e, i) =>
+    `<div class="etape"><span class="num">${i+1}</span><span>${esc(e)}</span></div>`).join("");
+  if(m.code_parrainage){ $("f-code").textContent = m.code_parrainage; $("f-code-box").style.display = "flex"; }
+  else $("f-code-box").style.display = "none";
+  if(m.lien){ $("f-commencer").href = m.lien; $("f-commencer").style.display = "block"; }
+  else $("f-commencer").style.display = "none";
+  $("fond-fiche").classList.add("ouvert");
+}
+
+$("f-fermer").onclick = () => $("fond-fiche").classList.remove("ouvert");
+$("fond-fiche").onclick = e => { if(e.target.id === "fond-fiche") $("fond-fiche").classList.remove("ouvert"); };
+$("f-copier").onclick = async () => {
+  try{ await navigator.clipboard.writeText(moyenOuvert.code_parrainage); $("f-copier").textContent = "Copié ✔"; }
+  catch(e){ $("f-copier").textContent = "Copie impossible"; }
+  setTimeout(() => $("f-copier").textContent = "Copier", 1800);
+};
+$("f-commencer").onclick = () => {
+  supabaseClient.from("moyens_clics").insert({ moyen_id: moyenOuvert.id }).then(() => {});
+};
+$("recherche").oninput = e => { texte = e.target.value; dessiner(); };
+
+demarrer();
+</script>
+</body>
+</html>

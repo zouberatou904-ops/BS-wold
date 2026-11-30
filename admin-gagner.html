@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BS WOLD — Bureau : Moyens de gagner</title>
+<meta name="theme-color" content="#123330">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fond:#0a1110;--carte:#111b1a;--carte2:#162423;--bord:#1f2e2c;
+    --texte:#eef3f2;--gris:#8fa09d;--teal:#1FB6A8;--or:#E8B95C;--rouge:#ef4444;
+    --degrade:linear-gradient(135deg,#1FB6A8 0%,#E8B95C 100%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:'Poppins',sans-serif;background:var(--fond);color:var(--texte);min-height:100vh}
+  .page{max-width:520px;margin:0 auto;padding:22px 18px 100px}
+  .haut{display:flex;align-items:center;gap:12px}
+  .retour{width:42px;height:42px;border-radius:14px;background:var(--carte);border:1px solid var(--bord);color:var(--texte);font-size:20px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .haut h1{font-size:19px;font-weight:700}
+  .haut small{display:block;font-size:12px;color:var(--gris);font-weight:400}
+
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px}
+  .stat{background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:12px;text-align:center}
+  .stat b{font-size:22px;font-weight:800;display:block;background:var(--degrade);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat small{font-size:11px;color:var(--gris)}
+
+  .btn{display:block;width:100%;text-align:center;font-family:inherit;font-weight:700;font-size:15px;padding:15px;border-radius:16px;border:none;cursor:pointer;margin-top:14px}
+  .btn:disabled{opacity:.5}
+  .btn-plein{background:var(--degrade);color:#0a1110}
+  .btn-contour{background:transparent;color:var(--texte);border:1px solid var(--bord)}
+  .btn-rouge{background:rgba(239,68,68,.12);color:var(--rouge);border:1px solid rgba(239,68,68,.35)}
+
+  .liste{display:grid;gap:10px;margin-top:16px}
+  .ligne{display:flex;gap:12px;align-items:center;background:var(--carte);border:1px solid var(--bord);border-radius:18px;padding:12px;cursor:pointer}
+  .ligne.cache{opacity:.45}
+  .logo{width:48px;height:48px;border-radius:14px;background:var(--carte2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden}
+  .logo img{width:100%;height:100%;object-fit:cover}
+  .ligne .corps{flex:1;min-width:0}
+  .ligne b{font-size:14px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ligne small{font-size:11.5px;color:var(--gris)}
+  .clics{text-align:right;font-size:11px;color:var(--gris);flex-shrink:0}
+  .clics b{font-size:16px;color:var(--teal);display:block}
+  .pastilles{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+  .p{font-size:10px;padding:2px 7px;border-radius:12px;background:var(--carte2);color:var(--gris)}
+  .p.or{background:rgba(232,185,92,.18);color:var(--or)}
+  .p.teal{background:rgba(31,182,168,.15);color:var(--teal)}
+  .p.rouge{background:rgba(239,68,68,.15);color:var(--rouge)}
+  .msg{font-size:13px;margin-top:10px;min-height:18px;text-align:center}
+  .msg.err{color:var(--rouge)} .msg.ok{color:var(--teal)}
+  .vide{text-align:center;color:var(--gris);padding:30px 10px;font-size:14px}
+
+  /* Formulaire */
+  .fond{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:30;display:none;align-items:flex-end;justify-content:center}
+  .fond.ouvert{display:flex}
+  .feuille{background:var(--fond);border:1px solid var(--bord);border-radius:26px 26px 0 0;width:100%;max-width:520px;padding:20px 18px 28px;max-height:94vh;overflow-y:auto}
+  .poignee{width:42px;height:5px;border-radius:5px;background:var(--bord);margin:0 auto 14px}
+  .feuille h2{font-size:18px;font-weight:700}
+  .champ{margin-top:12px}
+  .champ label{font-size:12px;color:var(--gris);display:block;margin-bottom:5px}
+  .champ input,.champ select,.champ textarea{width:100%;background:var(--carte);border:1px solid var(--bord);color:var(--texte);font-family:inherit;font-size:14px;padding:13px;border-radius:14px;outline:none}
+  .champ textarea{min-height:110px;resize:vertical}
+  .champ input:focus,.champ select:focus,.champ textarea:focus{border-color:var(--teal)}
+  .aide{font-size:11px;color:var(--gris);margin-top:4px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .logo-zone{display:flex;gap:12px;align-items:center;margin-top:12px}
+  .logo-zone .logo{width:64px;height:64px;font-size:30px;cursor:pointer;border:1px dashed var(--bord)}
+  .interrupteurs{display:grid;gap:10px;margin-top:14px}
+  .inter{display:flex;justify-content:space-between;align-items:center;background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:12px 14px;font-size:13.5px}
+  .inter small{display:block;font-size:11px;color:var(--gris)}
+  .inter input{width:22px;height:22px;accent-color:var(--teal)}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="haut">
+    <a href="dashboard.html" class="retour">‹</a>
+    <h1>Moyens de gagner<small>Bureau du boss</small></h1>
+  </div>
+
+  <div id="interdit" class="vide" style="display:none">⛔ Accès réservé à l'admin.</div>
+
+  <div id="contenu" style="display:none">
+    <div class="stats">
+      <div class="stat"><b id="s-cartes">0</b><small>Cartes actives</small></div>
+      <div class="stat"><b id="s-semaine">0</b><small>Clics 7 jours</small></div>
+      <div class="stat"><b id="s-total">0</b><small>Clics total</small></div>
+    </div>
+    <button class="btn btn-plein" id="b-ajouter">＋ Ajouter un moyen de gagner</button>
+    <div class="liste" id="liste"></div>
+  </div>
+</main>
+
+<!-- Formulaire ajout / modification -->
+<div class="fond" id="fond">
+  <div class="feuille">
+    <div class="poignee"></div>
+    <h2 id="f-titre-form">Nouveau moyen de gagner</h2>
+
+    <div class="logo-zone">
+      <div class="logo" id="f-apercu-logo">💰</div>
+      <div style="flex:1">
+        <button class="btn btn-contour" id="f-choisir-logo" style="margin:0;padding:10px;font-size:13px">📷 Choisir un logo</button>
+        <div class="aide">Ou laisse vide et mets un emoji ci-dessous</div>
+      </div>
+      <input type="file" id="f-fichier" accept="image/*" hidden>
+    </div>
+
+    <div class="duo">
+      <div class="champ"><label>Nom *</label><input id="f-nom" placeholder="Parrainage MoMo"></div>
+      <div class="champ"><label>Emoji</label><input id="f-emoji" placeholder="📱" maxlength="4"></div>
+    </div>
+    <div class="champ"><label>Gain affiché</label><input id="f-gain" placeholder="200 F par ami"></div>
+    <div class="duo">
+      <div class="champ"><label>Catégorie</label><select id="f-cat"></select></div>
+      <div class="champ"><label>Difficulté</label>
+        <select id="f-diff"><option>Facile</option><option>Moyen</option><option>Avancé</option></select></div>
+    </div>
+    <div class="champ"><label>Paiement</label><input id="f-paie" placeholder="MTN MoMo, Moov, Celtiis…"></div>
+    <div class="champ"><label>Description</label><textarea id="f-desc" style="min-height:80px" placeholder="Explique en 1 ou 2 phrases"></textarea></div>
+    <div class="champ"><label>Étapes (une par ligne)</label><textarea id="f-etapes" placeholder="Ouvre l'application&#10;Touche « Recommander »&#10;Envoie ton lien à tes amis"></textarea></div>
+
+    <div class="champ"><label>💰 TON lien de parrainage (bouton « Commencer »)</label><input id="f-lien" type="url" placeholder="https://…"></div>
+    <div class="champ"><label>💰 TON code de parrainage (facultatif)</label><input id="f-code" placeholder="ZOUB2026"></div>
+    <div class="aide">C'est grâce à ton lien ou ton code que tu gagnes à chaque inscription.</div>
+
+    <div class="champ"><label>Ordre d'affichage (petit = en haut)</label><input id="f-ordre" type="number" value="100"></div>
+
+    <div class="interrupteurs">
+      <label class="inter"><span>⭐ Sponsorisé<small>En premier, avec badge « Partenaire »</small></span><input type="checkbox" id="f-sponso"></label>
+      <label class="inter"><span>✔ Vérifié<small>Tu l'as testé toi-même</small></span><input type="checkbox" id="f-verif"></label>
+      <label class="inter"><span>👁 Visible<small>Décoche pour cacher sans supprimer</small></span><input type="checkbox" id="f-actif" checked></label>
+    </div>
+
+    <button class="btn btn-plein" id="f-enregistrer">Enregistrer</button>
+    <button class="btn btn-rouge" id="f-supprimer" style="display:none">Supprimer définitivement</button>
+    <button class="btn btn-contour" id="f-annuler">Annuler</button>
+    <p class="msg" id="f-msg"></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const sb = supabaseClient;
+const CATS = ["Parrainages","Payé aux vues","Travail en ligne","BS WOLD & Corbeau","Autres"];
+const $ = id => document.getElementById(id);
+const esc = s => (s ?? "").toString().replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let moyens = [], stats = {}, enCours = null, logoFichier = null, logoUrl = null;
+
+CATS.forEach(c => { const o = document.createElement("option"); o.textContent = c; $("f-cat").appendChild(o); });
+
+function msg(t, type="err"){ $("f-msg").textContent = t || ""; $("f-msg").className = "msg " + type; }
+
+async function demarrer(){
+  const { data:{ session } } = await sb.auth.getSession();
+  if(!session){ window.location.href = "login.html"; return; }
+  const { data: admin } = await sb.rpc("bsw_est_admin");
+  if(!admin){ $("interdit").style.display = "block"; return; }
+  $("contenu").style.display = "block";
+  await charger();
+}
+
+async function charger(){
+  const [m, s] = await Promise.all([
+    sb.from("moyens_gagner").select("*").order("sponsorise",{ascending:false}).order("ordre").order("cree_le",{ascending:false}),
+    sb.rpc("moyens_stats")
+  ]);
+  if(m.error){ $("liste").innerHTML = `<div class="vide">Erreur : ${esc(m.error.message)}</div>`; return; }
+  moyens = m.data || [];
+  stats = {}; let total = 0, semaine = 0;
+  (s.data || []).forEach(r => { stats[r.moyen_id] = r; total += Number(r.total); semaine += Number(r.semaine); });
+  $("s-cartes").textContent = moyens.filter(x => x.actif).length;
+  $("s-total").textContent = total;
+  $("s-semaine").textContent = semaine;
+  dessiner();
+}
+
+function dessiner(){
+  if(!moyens.length){ $("liste").innerHTML = `<div class="vide">Aucune carte. Ajoute ton premier bon plan !</div>`; return; }
+  $("liste").innerHTML = moyens.map(m => {
+    const st = stats[m.id] || { total:0, semaine:0 };
+    return `<div class="ligne ${m.actif ? "" : "cache"}" data-id="${m.id}">
+      <div class="logo">${m.logo_url ? `<img src="${esc(m.logo_url)}">` : esc(m.emoji || "💰")}</div>
+      <div class="corps">
+        <b>${esc(m.titre)}</b>
+        <small>${esc(m.categorie)} · ${esc(m.gain || "")}</small>
+        <div class="pastilles">
+          ${m.sponsorise ? '<span class="p or">⭐ Sponso</span>' : ""}
+          ${m.verifie ? '<span class="p teal">✔ Vérifié</span>' : ""}
+          ${!m.actif ? '<span class="p">Caché</span>' : ""}
+          ${!m.lien && !m.code_parrainage ? '<span class="p rouge">Sans ton lien</span>' : ""}
+        </div>
+      </div>
+      <div class="clics"><b>${st.total}</b>clics<br>${st.semaine} / 7 j</div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".ligne").forEach(el => el.onclick = () => ouvrir(moyens.find(m => m.id === el.dataset.id)));
+}
+
+function ouvrir(m){
+  enCours = m || null; logoFichier = null; logoUrl = m ? m.logo_url : null; msg("");
+  $("f-titre-form").textContent = m ? "Modifier" : "Nouveau moyen de gagner";
+  $("f-nom").value = m?.titre || "";
+  $("f-emoji").value = m?.emoji || "";
+  $("f-gain").value = m?.gain || "";
+  $("f-cat").value = m?.categorie || "Parrainages";
+  $("f-diff").value = m?.difficulte || "Facile";
+  $("f-paie").value = m?.paiement || "";
+  $("f-desc").value = m?.description || "";
+  $("f-etapes").value = m?.etapes || "";
+  $("f-lien").value = m?.lien || "";
+  $("f-code").value = m?.code_parrainage || "";
+  $("f-ordre").value = m?.ordre ?? 100;
+  $("f-sponso").checked = !!m?.sponsorise;
+  $("f-verif").checked = !!m?.verifie;
+  $("f-actif").checked = m ? m.actif : true;
+  $("f-supprimer").style.display = m ? "block" : "none";
+  majApercu();
+  $("fond").classList.add("ouvert");
+}
+
+function majApercu(){
+  if(logoFichier) $("f-apercu-logo").innerHTML = `<img src="${URL.createObjectURL(logoFichier)}">`;
+  else if(logoUrl) $("f-apercu-logo").innerHTML = `<img src="${esc(logoUrl)}">`;
+  else $("f-apercu-logo").textContent = $("f-emoji").value || "💰";
+}
+
+$("b-ajouter").onclick = () => ouvrir(null);
+$("f-annuler").onclick = () => $("fond").classList.remove("ouvert");
+$("f-emoji").oninput = majApercu;
+$("f-choisir-logo").onclick = () => $("f-fichier").click();
+$("f-apercu-logo").onclick = () => $("f-fichier").click();
+$("f-fichier").onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  logoFichier = await reduire(f); majApercu();
+};
+
+// Logo réduit à 256 px (léger et net)
+function reduire(fichier){
+  return new Promise(res => {
+    const img = new Image();
+    img.onload = () => {
+      const t = 256, c = document.createElement("canvas"); c.width = t; c.height = t;
+      const cote = Math.min(img.width, img.height);
+      c.getContext("2d").drawImage(img, (img.width-cote)/2, (img.height-cote)/2, cote, cote, 0, 0, t, t);
+      c.toBlob(b => res(new File([b], "logo.jpg", { type:"image/jpeg" })), "image/jpeg", 0.85);
+    };
+    img.src = URL.createObjectURL(fichier);
+  });
+}
+
+$("f-enregistrer").onclick = async () => {
+  const titre = $("f-nom").value.trim();
+  if(!titre){ msg("Donne un nom à la carte"); return; }
+  $("f-enregistrer").disabled = true; msg("Enregistrement…", "ok");
+
+  if(logoFichier){
+    const chemin = `logos/${Date.now()}.jpg`;
+    const up = await sb.storage.from("gagner").upload(chemin, logoFichier, { contentType:"image/jpeg" });
+    if(up.error){ $("f-enregistrer").disabled = false; msg("Erreur logo : " + up.error.message); return; }
+    logoUrl = sb.storage.from("gagner").getPublicUrl(chemin).data.publicUrl;
+  }
+
+  const ligne = {
+    titre, emoji: $("f-emoji").value.trim() || "💰", gain: $("f-gain").value.trim(),
+    categorie: $("f-cat").value, difficulte: $("f-diff").value, paiement: $("f-paie").value.trim(),
+    description: $("f-desc").value.trim(), etapes: $("f-etapes").value.trim(),
+    lien: $("f-lien").value.trim() || null, code_parrainage: $("f-code").value.trim() || null,
+    ordre: parseInt($("f-ordre").value) || 100, logo_url: logoUrl,
+    sponsorise: $("f-sponso").checked, verifie: $("f-verif").checked, actif: $("f-actif").checked
+  };
+
+  const r = enCours
+    ? await sb.from("moyens_gagner").update(ligne).eq("id", enCours.id)
+    : await sb.from("moyens_gagner").insert(ligne);
+  $("f-enregistrer").disabled = false;
+  if(r.error){ msg("Erreur : " + r.error.message); return; }
+  $("fond").classList.remove("ouvert");
+  await charger();
+};
+
+$("f-supprimer").onclick = async () => {
+  if(!confirm(`Supprimer « ${enCours.titre} » ? (Pour juste la cacher, décoche « Visible »)`)) return;
+  const r = await sb.from("moyens_gagner").delete().eq("id", enCours.id);
+  if(r.error){ msg("Erreur : " + r.error.message); return; }
+  $("fond").classList.remove("ouvert");
+  await charger();
+};
+
+demarrer();
+</script>
+</body>
+</html>
